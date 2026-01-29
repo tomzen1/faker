@@ -2,14 +2,12 @@
 
 [![Latest Stable Version](https://poser.pugx.org/schalkt/faker/v)](//packagist.org/packages/schalkt/faker)
 [![Total Downloads](https://poser.pugx.org/schalkt/faker/downloads)](//packagist.org/packages/schalkt/faker)
+[![PHP Version](https://img.shields.io/packagist/php-v/schalkt/log.svg)](https://packagist.org/packages/schalkt/log)
 [![License](https://poser.pugx.org/schalkt/faker/license)](//packagist.org/packages/schalkt/faker)
 [![GitHub issues](https://img.shields.io/github/issues/schalkt/faker.svg?style=flat-square)](https://github.com/schalkt/faker/issues)
-[![Test](https://github.com/schalkt/faker/actions/workflows/ci.yml/badge.svg)](https://github.com/schalkt/faker/actions/workflows/ci.yml)
+[![Build](https://github.com/schalkt/faker/actions/workflows/ci.yml/badge.svg)](https://github.com/schalkt/faker/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/schalkt/log.svg)](https://github.com/schalkt/log/stargazers)
 
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=schalkt_faker&metric=sqale_rating)](https://sonarcloud.io/dashboard?id=schalkt_faker)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=schalkt_faker&metric=security_rating)](https://sonarcloud.io/dashboard?id=schalkt_faker)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=schalkt_faker&metric=vulnerabilities)](https://sonarcloud.io/dashboard?id=schalkt_faker)
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=schalkt_faker&metric=bugs)](https://sonarcloud.io/dashboard?id=schalkt_faker)
 
 - randomly generated characters, words, sentences
 - customizeble vowels and consonants
