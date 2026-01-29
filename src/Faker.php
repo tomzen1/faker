@@ -490,4 +490,110 @@ class Faker
         $timestamp = random_int(strtotime($min), strtotime($max));
         return date($format, $timestamp);
     }
+
+    /**
+     * hash
+     *
+     * @param string $algorithm
+     *
+     * @return string
+     */
+    public function hash($algorithm = 'sha256')
+    {
+        return hash($algorithm, $this->word(10) . random_int(1000, 9999));
+    }
+
+    /**
+     * token
+     *
+     * @param int $length
+     *
+     * @return string
+     */
+    public function token($length = 32)
+    {
+        return $this->repeat($this->abcLower . $this->abcUpper . $this->numbers, $length, $length);
+    }
+
+    /**
+     * url
+     *
+     * @return string
+     */
+    public function url()
+    {
+        return 'https://' . $this->domain() . '/' . $this->word(5);
+    }
+
+    /**
+     * domain
+     *
+     * @return string
+     */
+    public function domain()
+    {
+        return $this->word(5) . '.' . $this->word(3);
+    }
+
+    /**
+     * city
+     *
+     * @return string
+     */
+    public function city()
+    {
+        return ucfirst($this->word(6));
+    }
+
+    /**
+     * zipcode
+     *
+     * @param int $length
+     *
+     * @return string
+     */
+    public function zipcode($length = 4)
+    {
+        return $this->repeat($this->numbers, $length, $length);
+    }
+
+    /**
+     * country
+     *
+     * @return string
+     */
+    public function country()
+    {
+        return ucfirst($this->word(7));
+    }
+
+    /**
+     * streetName
+     *
+     * @return string
+     */
+    public function streetName()
+    {
+        return ucfirst($this->word(8));
+    }
+
+    /**
+     * street
+     *
+     * @return string
+     */
+    public function street()
+    {
+        return $this->streetName() . ' ' . $this->int(1, 999);
+    }
+
+    /**
+     * address
+     *
+     * @return string
+     */
+    public function address()
+    {
+        return $this->street() . ', ' . $this->zipcode() . ' ' . $this->city() . ', ' . $this->country();
+    }
 }

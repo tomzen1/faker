@@ -160,3 +160,55 @@ $words = [];
 $words[] = strtoupper($faker->words(14, '.', 2, 4));
 
 print_r($words);
+
+// New examples for the added methods
+
+$hashes = [];
+$hashes[] = $faker->hash('sha256');
+$hashes[] = $faker->hash('md5');
+print_r($hashes);
+
+$tokens = [];
+$tokens[] = $faker->token(32);
+$tokens[] = $faker->token(64);
+print_r($tokens);
+
+$urls = [];
+$urls[] = $faker->url();
+$urls[] = $faker->url();
+print_r($urls);
+
+$domains = [];
+$domains[] = $faker->domain();
+$domains[] = $faker->domain();
+print_r($domains);
+
+$cities = [];
+$cities[] = $faker->city();
+$cities[] = $faker->city();
+print_r($cities);
+
+$zipcodes = [];
+$zipcodes[] = $faker->zipcode(4);
+$zipcodes[] = $faker->zipcode(6);
+print_r($zipcodes);
+
+$countries = [];
+$countries[] = $faker->country();
+$countries[] = $faker->country();
+print_r($countries);
+
+$streetNames = [];
+$streetNames[] = $faker->streetName();
+$streetNames[] = $faker->streetName();
+print_r($streetNames);
+
+$streets = [];
+$streets[] = $faker->street();
+$streets[] = $faker->street();
+print_r($streets);
+
+$addresses = [];
+$addresses[] = $faker->address();
+$addresses[] = $faker->address();
+print_r($addresses);

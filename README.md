@@ -31,6 +31,7 @@
 
     $faker->fullname(5, 10); // Sutida Ohisovis
     $faker->firstname(7, 7, Faker::FIRST_VOWEL); // Emubefy
+    $faker->lastname(5, 7); // Zusey
     $faker->email(); // punuw.honiw@ajesug.gax
     $faker->password(4, 4, 3, '.'); // W2gg.lsgq.FET0
     $faker->word(5); // focix
@@ -49,6 +50,16 @@
     $faker->pick(['CEO', 'CTO', 'Founder', 'Director'], 3, ', '); // Director, CEO, CTO
     $faker->date(); // 2001-07-21
     $faker->date('2024-01-01', '2024-12-31', 'Y.m.'); // 2024.02.
+    $faker->hash('sha256'); // random hash
+    $faker->token(32); // api token
+    $faker->url(); // https://example.com/random
+    $faker->domain(); // example.com
+    $faker->city(); // Random City
+    $faker->zipcode(4); // 1234
+    $faker->country(); // Random Country
+    $faker->streetName(); // Random Street Name
+    $faker->street(); // Random Street Name 123
+    $faker->address(); // Random Street Name 123, 1234 Random City, Random Country
 
 ```
 

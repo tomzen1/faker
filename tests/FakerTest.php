@@ -276,4 +276,74 @@ final class FakerTest extends TestCase
         $this->assertSame('1999-12', \substr($dates[1], 0, 7));
         $this->assertSame('2200-04-01 00:00:00', $dates[2]);
     }
+
+    /**
+     * testNewMethods
+     *
+     * @return void
+     */
+    public function testNewMethods()
+    {
+        $faker = Faker::init();
+
+        $hashes = [];
+        $hashes[] = $faker->hash('sha256');
+        $hashes[] = $faker->hash('md5');
+        $this->assertNotEmpty($hashes[0]);
+        $this->assertNotEmpty($hashes[1]);
+
+        $tokens = [];
+        $tokens[] = $faker->token(32);
+        $tokens[] = $faker->token(64);
+        $this->assertEquals(32, strlen($tokens[0]));
+        $this->assertEquals(64, strlen($tokens[1]));
+
+        $urls = [];
+        $urls[] = $faker->url();
+        $urls[] = $faker->url();
+        $this->assertStringStartsWith('https://', $urls[0]);
+        $this->assertStringStartsWith('https://', $urls[1]);
+
+        $domains = [];
+        $domains[] = $faker->domain();
+        $domains[] = $faker->domain();
+        $this->assertStringContainsString('.', $domains[0]);
+        $this->assertStringContainsString('.', $domains[1]);
+
+        $cities = [];
+        $cities[] = $faker->city();
+        $cities[] = $faker->city();
+        $this->assertNotEmpty($cities[0]);
+        $this->assertNotEmpty($cities[1]);
+
+        $zipcodes = [];
+        $zipcodes[] = $faker->zipcode(4);
+        $zipcodes[] = $faker->zipcode(6);
+        $this->assertEquals(4, strlen($zipcodes[0]));
+        $this->assertEquals(6, strlen($zipcodes[1]));
+
+        $countries = [];
+        $countries[] = $faker->country();
+        $countries[] = $faker->country();
+        $this->assertNotEmpty($countries[0]);
+        $this->assertNotEmpty($countries[1]);
+
+        $streetNames = [];
+        $streetNames[] = $faker->streetName();
+        $streetNames[] = $faker->streetName();
+        $this->assertNotEmpty($streetNames[0]);
+        $this->assertNotEmpty($streetNames[1]);
+
+        $streets = [];
+        $streets[] = $faker->street();
+        $streets[] = $faker->street();
+        $this->assertNotEmpty($streets[0]);
+        $this->assertNotEmpty($streets[1]);
+
+        $addresses = [];
+        $addresses[] = $faker->address();
+        $addresses[] = $faker->address();
+        $this->assertNotEmpty($addresses[0]);
+        $this->assertNotEmpty($addresses[1]);
+    }
 }
