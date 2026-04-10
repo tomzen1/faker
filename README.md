@@ -84,3 +84,28 @@
     $faker->text(20, 3, 10); // Sedev emeze evekem ez denebebekepep...
 
 ```
+
+## Suggested next development
+
+A high-impact next step would be introducing a provider-based architecture with locale dictionaries.
+
+Why this is useful:
+- easier to extend (e.g. company names, product names, job titles, UUIDs, IBAN, VAT IDs)
+- locale support becomes clean and explicit (`en`, `hu`, `de`, etc.)
+- avoids bloating the core `Faker` class with many domain-specific methods
+
+Proposed API direction:
+
+```php
+$faker = Faker::init(['locale' => 'hu']);
+
+$faker->person()->fullName();
+$faker->company()->name();
+$faker->internet()->email();
+$faker->finance()->iban('HU');
+```
+
+Implementation notes:
+- keep current methods for backward compatibility
+- add providers incrementally (`PersonProvider`, `CompanyProvider`, `InternetProvider`, `FinanceProvider`)
+- add deterministic generation via optional seed support for repeatable tests
